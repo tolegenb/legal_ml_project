@@ -1,0 +1,538 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Legal Text Classifier - Republic of Kazakhstan</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;600;700&family=Barlow:wght@300;400;500;600&family=Barlow+Condensed:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg:           #F7F5F2;
+    --bg-alt:       #EFECE7;
+    --white:        #FFFFFF;
+    --ink:          #1A1612;
+    --ink-soft:     #3D3530;
+    --muted:        #8C8278;
+    --border:       #DDD8D0;
+    --border-dark:  #C4BDB4;
+    --accent:       #1C3A5E;
+    --accent-light: #2A5285;
+    --gold:         #A07830;
+    --gold-light:   #C4983C;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Barlow', sans-serif;
+    background: var(--bg);
+    min-height: 100vh;
+    color: var(--ink);
+  }
+
+  /* ── HEADER ── */
+  header {
+    background: var(--white);
+    border-bottom: 1px solid var(--border);
+    padding: 0 52px;
+  }
+
+  .header-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 20px 0;
+  }
+
+  .header-left {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .header-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--ink);
+    letter-spacing: 0.3px;
+  }
+
+  .header-sub {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 10px;
+    font-weight: 500;
+    color: var(--muted);
+    letter-spacing: 2.5px;
+    text-transform: uppercase;
+  }
+
+  .header-right {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+  }
+
+  .header-stat {
+    text-align: right;
+  }
+
+  .header-stat-value {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 18px;
+    font-weight: 600;
+    color: var(--accent);
+  }
+
+  .header-stat-label {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 9px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  .header-divider {
+    width: 1px;
+    height: 32px;
+    background: var(--border);
+  }
+
+  /* ── LAYOUT ── */
+  .container {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+    padding: 28px 52px;
+    max-width: 1380px;
+    margin: 0 auto;
+  }
+
+  /* ── PANEL ── */
+  .panel {
+    background: var(--white);
+    border: 1px solid var(--border);
+    padding: 32px;
+  }
+
+  .panel-label {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 3.5px;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 18px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .panel-label::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--border);
+  }
+
+  textarea {
+    width: 100%;
+    height: 280px;
+    border: 1px solid var(--border);
+    padding: 18px;
+    font-size: 14px;
+    font-family: 'Barlow', sans-serif;
+    font-weight: 300;
+    color: var(--ink);
+    background: var(--bg);
+    resize: vertical;
+    outline: none;
+    transition: border-color 0.2s;
+    line-height: 1.8;
+  }
+  textarea:focus {
+    border-color: var(--accent);
+  }
+  textarea::placeholder {
+    color: var(--muted);
+    font-weight: 300;
+    font-style: italic;
+  }
+
+  .btn {
+    margin-top: 14px;
+    width: 100%;
+    padding: 15px;
+    background: var(--accent);
+    color: var(--white);
+    border: none;
+    font-size: 11px;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 700;
+    letter-spacing: 3.5px;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: background 0.2s;
+  }
+  .btn:hover   { background: var(--accent-light); }
+  .btn:active  { transform: scale(0.995); }
+  .btn:disabled { opacity: 0.4; cursor: not-allowed; }
+
+  .examples { margin-top: 20px; }
+
+  .examples-label {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 9px;
+    font-weight: 600;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 10px;
+  }
+
+  .example-btn {
+    display: block;
+    width: 100%;
+    padding: 10px 14px;
+    background: var(--bg);
+    border: 1px solid var(--border);
+    font-size: 12px;
+    font-family: 'Barlow', sans-serif;
+    font-weight: 300;
+    cursor: pointer;
+    text-align: left;
+    color: var(--ink-soft);
+    transition: all 0.15s;
+    margin-bottom: 6px;
+    line-height: 1.5;
+  }
+  .example-btn:hover {
+    background: var(--white);
+    border-color: var(--accent);
+    color: var(--accent);
+    padding-left: 18px;
+  }
+
+  /* ── OUTPUT ── */
+  .output-panel { display: flex; flex-direction: column; gap: 16px; }
+
+  .section-box {
+    background: var(--white);
+    border: 1px solid var(--border);
+    padding: 26px;
+  }
+
+  .section-title {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 16px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .section-title::before {
+    content: '';
+    width: 2px;
+    height: 12px;
+    background: var(--gold);
+    flex-shrink: 0;
+  }
+
+  /* ── RESULT CARD ── */
+  .result-card {
+    border: 1px solid var(--border);
+    padding: 16px 18px;
+    margin-bottom: 8px;
+    background: var(--bg);
+    transition: all 0.2s;
+    position: relative;
+  }
+  .result-card::before {
+    content: '';
+    position: absolute;
+    left: 0; top: 0; bottom: 0;
+    width: 2px;
+    background: transparent;
+  }
+  .result-card:last-child { margin-bottom: 0; }
+  .result-card.loaded {
+    background: var(--white);
+    border-color: var(--border-dark);
+  }
+  .result-card.loaded::before {
+    background: var(--accent);
+  }
+
+  .model-name {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 2.5px;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 6px;
+  }
+
+  .class-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 20px;
+    font-weight: 600;
+    color: var(--ink);
+    line-height: 1.2;
+  }
+
+  .subclass-name {
+    font-size: 12px;
+    font-weight: 300;
+    color: var(--muted);
+    margin-top: 3px;
+  }
+
+  .confidence {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 10px;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    color: var(--accent);
+  }
+
+  .confidence-bar {
+    width: 64px;
+    height: 2px;
+    background: var(--border);
+    position: relative;
+    overflow: hidden;
+  }
+  .confidence-fill {
+    position: absolute;
+    left: 0; top: 0; bottom: 0;
+    background: var(--accent);
+    transition: width 0.5s cubic-bezier(0.4,0,0.2,1);
+  }
+
+  /* ── PLACEHOLDER ── */
+  .placeholder {
+    text-align: center;
+    padding: 28px 0;
+  }
+  .placeholder-text {
+    font-size: 12px;
+    font-weight: 300;
+    color: var(--muted);
+    letter-spacing: 0.5px;
+  }
+
+  /* ── LOADING ── */
+  .loading {
+    text-align: center;
+    padding: 24px 0;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 10px;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: var(--accent);
+  }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  .spinner {
+    display: inline-block;
+    width: 14px; height: 14px;
+    border: 1px solid var(--border-dark);
+    border-top-color: var(--accent);
+    border-radius: 50%;
+    animation: spin 0.8s linear infinite;
+    vertical-align: middle;
+    margin-right: 10px;
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 18px 52px;
+    border-top: 1px solid var(--border);
+    background: var(--white);
+    margin-top: 4px;
+  }
+  .footer-text {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 9px;
+    letter-spacing: 2.5px;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  @media (max-width: 900px) {
+    .container { grid-template-columns: 1fr; padding: 20px 20px; }
+    header, footer { padding-left: 20px; padding-right: 20px; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <div class="header-left">
+      <div class="header-title">Legal Text Classifier — Republic of Kazakhstan</div>
+      <div class="header-sub">Multi-class classification &nbsp;·&nbsp; adilet.zan.kz</div>
+    </div>
+    <div class="header-right">
+      <div class="header-stat">
+        <div class="header-stat-value">48,075</div>
+        <div class="header-stat-label">Documents</div>
+      </div>
+      <div class="header-divider"></div>
+      <div class="header-stat">
+        <div class="header-stat-value">10</div>
+        <div class="header-stat-label">Legal Classes</div>
+      </div>
+      <div class="header-divider"></div>
+      <div class="header-stat">
+        <div class="header-stat-value">4</div>
+        <div class="header-stat-label">Models</div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<div class="container">
+
+  <div class="panel">
+    <div class="panel-label">Input</div>
+    <textarea id="inputText"
+      placeholder="Введите текст правового документа на русском языке...
+
+Например: Работодатель обязан обеспечить безопасные условия труда в соответствии с трудовым законодательством..."></textarea>
+    <button class="btn" id="predictBtn" onclick="predict()">
+      Классифицировать текст
+    </button>
+    <div class="examples">
+      <div class="examples-label">Примеры для быстрого теста</div>
+      <button class="example-btn" onclick="setExample(0)">«Работодатель обязан выплачивать заработную плату в соответствии с трудовым договором...»</button>
+      <button class="example-btn" onclick="setExample(1)">«Лицо, виновное в совершении преступления, несёт уголовную ответственность...»</button>
+      <button class="example-btn" onclick="setExample(2)">«Налогоплательщик обязан уплатить налог на добавленную стоимость в установленные сроки...»</button>
+      <button class="example-btn" onclick="setExample(3)">«Охрана окружающей среды и рациональное использование природных ресурсов...»</button>
+    </div>
+  </div>
+
+  <div class="output-panel">
+    <div class="section-box">
+      <div class="section-title">Predict using Classical Methods</div>
+      <div id="classicalResults">
+        <div class="placeholder">
+          <div class="placeholder-text">Введите текст и нажмите «Классифицировать»</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="section-box">
+      <div class="section-title">Predict using Recurrent Neural Networks</div>
+      <div id="lstmResults">
+        <div class="placeholder">
+          <div class="placeholder-text">Введите текст и нажмите «Классифицировать»</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<footer>
+  <div class="footer-text">Legal Text Classifier &nbsp;·&nbsp; Republic of Kazakhstan</div>
+  <div class="footer-text">ML Project &nbsp;·&nbsp; Decision Tree · Random Forest · Gradient Boosting · LSTM</div>
+</footer>
+
+<script>
+  const API_URL = 'http://localhost:8000';
+
+  const EXAMPLES = [
+    "Работодатель обязан обеспечить безопасные условия труда работникам предприятия и своевременно выплачивать заработную плату в соответствии с трудовым договором.",
+    "Лицо виновное в совершении уголовного правонарушения несёт уголовную ответственность. Наказывается лишением свободы на срок до пяти лет.",
+    "Налогоплательщик обязан уплатить налог на добавленную стоимость в установленные законодательством сроки и представить налоговую декларацию.",
+    "Охрана окружающей среды и рациональное использование природных ресурсов являются обязанностью государства и граждан Республики Казахстан."
+  ];
+
+  function setExample(i) {
+    document.getElementById('inputText').value = EXAMPLES[i];
+    document.getElementById('inputText').focus();
+  }
+
+  function showLoading() {
+    const html = '<div class="loading"><span class="spinner"></span>Analysing...</div>';
+    document.getElementById('classicalResults').innerHTML = html;
+    document.getElementById('lstmResults').innerHTML = html;
+  }
+
+  function renderCard(modelName, data) {
+    const pct = data.confidence || 0;
+    return `
+      <div class="result-card loaded">
+        <div class="model-name">${modelName}</div>
+        <div class="class-name">${data.class}</div>
+        <div class="subclass-name">${data.subclass}</div>
+        ${pct > 0 ? `
+        <div class="confidence">
+          <div class="confidence-bar">
+            <div class="confidence-fill" style="width:${Math.min(pct,100)}%"></div>
+          </div>
+          ${pct}%
+        </div>` : ''}
+      </div>`;
+  }
+
+  async function predict() {
+    const text = document.getElementById('inputText').value.trim();
+    if (!text) { alert('Введите текст для классификации'); return; }
+
+    const btn = document.getElementById('predictBtn');
+    btn.disabled = true;
+    btn.textContent = 'Analysing...';
+    showLoading();
+
+    try {
+      const res  = await fetch(`${API_URL}/predict`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ text })
+      });
+      const data = await res.json();
+
+      if (data.error) {
+        document.getElementById('classicalResults').innerHTML =
+          `<p style="color:var(--accent);padding:16px;font-size:13px">${data.error}</p>`;
+        return;
+      }
+
+      document.getElementById('classicalResults').innerHTML =
+        renderCard('Decision Tree', data.decision_tree) +
+        renderCard('Random Forest', data.random_forest) +
+        renderCard('Gradient Boosting', data.gradient_boosting);
+
+      document.getElementById('lstmResults').innerHTML =
+        renderCard('LSTM — Bidirectional', data.lstm);
+
+    } catch(e) {
+      document.getElementById('classicalResults').innerHTML =
+        '<p style="color:var(--accent);padding:16px;font-size:12px">Ошибка подключения. Запустите: uvicorn app:app --reload</p>';
+      document.getElementById('lstmResults').innerHTML = '';
+    } finally {
+      btn.disabled = false;
+      btn.textContent = 'Классифицировать текст';
+    }
+  }
+
+  document.getElementById('inputText').addEventListener('keydown', e => {
+    if (e.key === 'Enter' && e.ctrlKey) predict();
+  });
+</script>
+</body>
+</html>

@@ -1,0 +1,7 @@
+﻿Method;Row count;Accuracy;F1-macro;F1-weighted
+LogisticRegression;48075;83.13%;0.5940;0.8449
+Support Vector Machine;48075;84.63%;0.5814;0.8585
+Decision Tree;48075;41.40%;0.3999;0.4683
+Random Forest;48075;70.46%;0.4742;0.7087
+Gradient Boosting;48075;78.81%;0.5427;0.7823
+XGBoost;48075;81.04%;0.5830;0.8014
